@@ -12,7 +12,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "inertiajs/inertia-laravel": "^2.0",
+        "inertiajs/inertia-laravel": "^3.0",
         "irazasyed/telegram-bot-sdk": "^3.15",
         "laravel/fortify": "^1.30",
         "laravel/framework": "^13.0",
