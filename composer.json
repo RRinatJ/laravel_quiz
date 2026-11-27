@@ -1,11 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/vue-starter-kit",
+    "name": "rrinatj/laravel-quiz",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "A web application for creating and playing quizzes, built with Laravel and Vue.",
     "keywords": [
         "laravel",
-        "framework"
+        "vue",
+        "inertia",
+        "quiz"
     ],
     "license": "MIT",
     "require": {

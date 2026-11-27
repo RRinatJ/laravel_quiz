@@ -53,7 +53,7 @@ final class GameControllerTest extends TestCase
         ]));
         $response->assertStatus(400);
         $response->assertJsonFragment([
-            'message' => 'Game not found'
+            'message' => 'Game not found',
         ]);
     }
 
