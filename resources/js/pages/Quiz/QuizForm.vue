@@ -18,7 +18,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { store, update } from '@/routes/quiz';
 import { type BreadcrumbItem, type Log, type Quiz, type Tag } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
-import { CircleX, InfoIcon } from 'lucide-vue-next';
+import { CircleX, InfoIcon } from '@lucide/vue';
 import { computed } from 'vue';
 
 interface Props {

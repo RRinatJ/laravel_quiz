@@ -10,7 +10,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { index, slug, store, update } from '@/routes/article';
 import { type Article, type BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
-import { CircleX, ExternalLink } from 'lucide-vue-next';
+import { CircleX, ExternalLink } from '@lucide/vue';
 import { computed } from 'vue';
 
 interface Props {

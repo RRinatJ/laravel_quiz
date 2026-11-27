@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-    Calendar1Icon,
-    ChevronLeftIcon,
-    ChevronRightIcon,
-} from 'lucide-vue-next';
+import { Calendar1Icon, ChevronLeftIcon, ChevronRightIcon } from '@lucide/vue';
 import type { DateRange } from 'reka-ui';
 import {
     DateRangePickerArrow,

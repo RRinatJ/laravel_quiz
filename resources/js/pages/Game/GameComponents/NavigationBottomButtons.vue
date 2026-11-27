@@ -2,7 +2,7 @@
 import { home } from '@/routes';
 import { create } from '@/routes/game';
 import { Link } from '@inertiajs/vue3';
-import { LayoutGrid, RotateCcw } from 'lucide-vue-next';
+import { LayoutGrid, RotateCcw } from '@lucide/vue';
 
 interface Props {
     quiz_id: number;

@@ -11,7 +11,7 @@ import {
     type PaginatedResponse,
 } from '@/types';
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ExternalLink } from 'lucide-vue-next';
+import { ExternalLink } from '@lucide/vue';
 
 interface Props {
     articles: PaginatedResponse<Article>;

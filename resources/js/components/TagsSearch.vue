@@ -3,9 +3,9 @@ import InputError from '@/components/InputError.vue';
 import { Input } from '@/components/ui/input';
 import { search as tagSearch } from '@/routes/tag';
 import { Tag } from '@/types';
+import { Search, X } from '@lucide/vue';
 import { useDebounceFn } from '@vueuse/core';
 import axios, { AxiosError } from 'axios';
-import { Search, X } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
 import Overlay from './Overlay.vue';
 

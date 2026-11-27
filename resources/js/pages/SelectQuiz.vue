@@ -7,8 +7,8 @@ import { home } from '@/routes';
 import { create } from '@/routes/game';
 import { PaginatedResourceResponse, Quiz, Tag } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { Heart, TrendingUp } from '@lucide/vue';
 import { useDebounceFn } from '@vueuse/core';
-import { Heart, TrendingUp } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
 interface Props {

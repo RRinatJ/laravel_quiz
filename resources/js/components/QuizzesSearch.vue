@@ -3,9 +3,9 @@ import InputError from '@/components/InputError.vue';
 import { Input } from '@/components/ui/input';
 import { search as quizSearch } from '@/routes/quiz';
 import { Quiz } from '@/types';
+import { Search, X } from '@lucide/vue';
 import { useDebounceFn } from '@vueuse/core';
 import axios, { AxiosError } from 'axios';
-import { Search, X } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
 import Overlay from './Overlay.vue';
 

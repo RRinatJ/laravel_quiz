@@ -25,7 +25,7 @@ import {
     MessageCircleQuestion,
     Newspaper,
     Tags,
-} from 'lucide-vue-next';
+} from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from './AppLogo.vue';
 const page = usePage();

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import StarterKit from '@tiptap/starter-kit';
-import { EditorContent, useEditor } from '@tiptap/vue-3';
 import {
     Bold,
     ChevronsLeftRight,
@@ -17,7 +15,9 @@ import {
     Redo2,
     Strikethrough,
     Undo2,
-} from 'lucide-vue-next';
+} from '@lucide/vue';
+import StarterKit from '@tiptap/starter-kit';
+import { EditorContent, useEditor } from '@tiptap/vue-3';
 import { onBeforeUnmount, watch } from 'vue';
 
 const emit = defineEmits(['update:modelValue']);

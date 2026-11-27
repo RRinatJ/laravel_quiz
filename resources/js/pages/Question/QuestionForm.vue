@@ -29,7 +29,7 @@ import {
     type Question,
 } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
-import { CircleX, InfoIcon } from 'lucide-vue-next';
+import { CircleX, InfoIcon } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import GenerateQuestion from './QuestionFormComponents/GenerateQuestion.vue';
 

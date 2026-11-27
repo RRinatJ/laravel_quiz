@@ -16,8 +16,8 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { images, search } from '@/routes/tmdb';
+import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/vue';
 import axios, { AxiosError } from 'axios';
-import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-vue-next';
 import { computed, getCurrentInstance, nextTick, ref } from 'vue';
 
 const emit = defineEmits(['setImageFromTmdb']);

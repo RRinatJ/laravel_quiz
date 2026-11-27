@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { type Answer } from '@/types';
 import { usePage } from '@inertiajs/vue3';
-import { FileImage } from 'lucide-vue-next';
+import { FileImage } from '@lucide/vue';
 import { ref } from 'vue';
 const emit = defineEmits([
     'addToFormAnswers',

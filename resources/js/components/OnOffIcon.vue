@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleCheck, CircleX } from 'lucide-vue-next';
+import { CircleCheck, CircleX } from '@lucide/vue';
 
 type Size = 'sm' | 'default';
 

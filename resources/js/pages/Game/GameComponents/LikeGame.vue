@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { like } from '@/routes/quiz';
+import { Heart, Share2 } from '@lucide/vue';
 import axios from 'axios';
-import { Heart, Share2 } from 'lucide-vue-next';
 import { ref } from 'vue';
 
 interface Props {
