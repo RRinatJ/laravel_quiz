@@ -63,16 +63,20 @@ final class SelectQuizController extends Controller
                     ->whereIn('quiz_id', $quizzes_ids)
                     ->groupBy('quiz_id')
                     ->get()
-                    ->keyBy('quiz_id'));
+                    ->keyBy('quiz_id')
+                    ->map(fn (Game $game): array => $game->toArray())
+                    ->all());
         }
 
-        $tags = Cache::remember('select-quiz-tags', 360, fn () => TagResource::collection(Tag::query()
-            ->select('id', 'name')
-            ->withCount('quizzes')
-            ->where('quizzes_count', '>', 0)
-            ->orderBy('quizzes_count', 'desc')
-            ->get()
-        ));
+        $tags = Cache::remember('select-quiz-tags', 360, fn () => [
+            'data' => TagResource::collection(Tag::query()
+                ->select('id', 'name')
+                ->withCount('quizzes')
+                ->where('quizzes_count', '>', 0)
+                ->orderBy('quizzes_count', 'desc')
+                ->get()
+            )->resolve(),
+        ]);
 
         return Inertia::render('SelectQuiz', [
             'quizzes' => SelectQuizResource::collection(

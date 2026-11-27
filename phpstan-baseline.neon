@@ -1237,12 +1237,6 @@ parameters:
 			path: app/Services/AiService.php
 
 		-
-			rawMessage: 'Parameter #2 $model of method Prism\Prism\Structured\PendingRequest::using() expects string, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: app/Services/AiService.php
-
-		-
 			rawMessage: Unreachable statement - code above always terminates.
 			identifier: deadCode.unreachable
 			count: 1
