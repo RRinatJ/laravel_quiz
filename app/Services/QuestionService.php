@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\Storage;
 
 final class QuestionService
 {
+    /**
+     * @param  list<UploadedFile>  $answerImages
+     */
     public function store(array $data, ?UploadedFile $uplodedImage, ?UploadedFile $uplodedAudio, array $answerImages): Question
     {
 
@@ -55,6 +58,9 @@ final class QuestionService
         return $createQuestion;
     }
 
+    /**
+     * @param  list<UploadedFile>  $answerImages
+     */
     public function update(Question $question, array $data, ?UploadedFile $uplodedImage, ?UploadedFile $uplodedAudio, array $answerImages): Question
     {
         $tmdb_image = empty($data['tmdb_image']) ? null : $data['tmdb_image'];
@@ -92,7 +98,10 @@ final class QuestionService
             $this->logQuizzesChanges($question, $quiz_changes);
 
             $init_answers = $question->answers->keyBy('id')->toArray();
-            $answer_ids = $question->answers->pluck('id')->toArray();
+            $answer_ids = array_values(array_filter(
+                $question->answers->pluck('id')->toArray(),
+                static fn (mixed $id): bool => is_int($id) || is_string($id),
+            ));
             $answer_changes = $this->processAnswers($question, $answers, $answerImages, $answer_ids);
             $this->logAnswersChanges($question, $init_answers, $answer_changes);
         }
@@ -194,6 +203,11 @@ final class QuestionService
         }
     }
 
+    /**
+     * @param  list<array{id: int|string, text: string|null, image: string|null, tmdb_image: string|null, is_correct: bool}>  $answers
+     * @param  list<UploadedFile>  $answerImages
+     * @param  list<int|string>  $answer_ids
+     */
     private function processAnswers(Question $question, array $answers, array $answerImages, array $answer_ids = []): array
     {
         $createdAnswers = [];
@@ -207,16 +221,16 @@ final class QuestionService
         ];
 
         foreach ($answers as $answer) {
-            $answer['image'] = empty($answer['image']) ? null : $this->findAndUploadAnswerImage($answer['image'], $answerImages);
+            $image = empty($answer['image']) ? null : $this->findAndUploadAnswerImage($answer['image'], $answerImages);
 
             $tmdb_image = empty($answer['tmdb_image']) ? null : $answer['tmdb_image'];
             if (is_null($tmdb_image) === false) {
-                $answer['image'] = $tmdbService->saveTmdbImage($tmdb_image);
+                $image = $tmdbService->saveTmdbImage($tmdb_image);
             }
 
             $updated_data = [
                 'text' => mb_trim((string) $answer['text']),
-                'image' => $answer['image'],
+                'image' => $image,
                 'is_correct' => $answer['is_correct'],
             ];
 
@@ -247,7 +261,7 @@ final class QuestionService
             $createdAnswers[] = new Answer($updated_data);
 
             if (is_null($tmdb_image) === false) {
-                $tmdb_image_add[$updated_data['image']] = $tmdb_image;
+                $tmdb_image_add[$image] = $tmdb_image;
             }
         }
 
@@ -256,9 +270,10 @@ final class QuestionService
             $changes['attached'] = collect($saved_answers)->map->only(['id', 'text', 'image', 'is_correct'])->toArray();
 
             foreach ($question->answers as $createdAnswer) {
-                if (array_key_exists($createdAnswer->image, $tmdb_image_add)) {
+                $answerImage = $createdAnswer->image;
+                if (is_string($answerImage) && array_key_exists($answerImage, $tmdb_image_add)) {
                     $createdAnswer->tmdb_image()->create([
-                        'tmdb_image' => $tmdb_image_add[$createdAnswer->image],
+                        'tmdb_image' => $tmdb_image_add[$answerImage],
                     ]);
                 }
             }
@@ -273,6 +288,9 @@ final class QuestionService
         return $changes;
     }
 
+    /**
+     * @param  list<UploadedFile>  $answerImages
+     */
     private function findAndUploadAnswerImage(string $imageName, array $answerImages): string
     {
         foreach ($answerImages as $image) {
@@ -284,9 +302,42 @@ final class QuestionService
         return $imageName;
     }
 
+    /**
+     * @return list<array{id: int|string, text: string|null, image: string|null, tmdb_image: string|null, is_correct: bool}>
+     */
     private function decodeAnswers(array|string $answers): array
     {
-        return is_string($answers) ? json_decode($answers, true) : $answers;
+        $decoded = is_string($answers) ? json_decode($answers, true) : $answers;
+
+        if (is_array($decoded) === false) {
+            return [];
+        }
+
+        $normalized = [];
+
+        foreach ($decoded as $answer) {
+            if (is_array($answer) === false) {
+                continue;
+            }
+
+            $id = $answer['id'] ?? null;
+            $is_correct = $answer['is_correct'] ?? null;
+
+            if ((is_int($id) === false && is_string($id) === false)
+                || (is_bool($is_correct) === false && is_int($is_correct) === false && is_string($is_correct) === false)) {
+                continue;
+            }
+
+            $normalized[] = [
+                'id' => $id,
+                'text' => isset($answer['text']) && is_string($answer['text']) ? $answer['text'] : null,
+                'image' => isset($answer['image']) && is_string($answer['image']) ? $answer['image'] : null,
+                'tmdb_image' => isset($answer['tmdb_image']) && is_string($answer['tmdb_image']) ? $answer['tmdb_image'] : null,
+                'is_correct' => filter_var($is_correct, FILTER_VALIDATE_BOOLEAN),
+            ];
+        }
+
+        return $normalized;
     }
 
     private function sanitizeRequest(array $data): array

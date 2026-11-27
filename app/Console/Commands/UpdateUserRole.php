@@ -78,8 +78,10 @@ final class UpdateUserRole extends Command
 
     private function getRole(): ?UserRole
     {
-        $roleLabels = collect(UserRole::cases())->map(fn ($case): string => $case->label()
-        )->toArray();
+        $roleLabels = array_map(
+            static fn (UserRole $role): string => $role->label(),
+            UserRole::cases(),
+        );
 
         $label = select(
             label: 'Which role should be assigned?',

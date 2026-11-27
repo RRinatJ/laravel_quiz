@@ -36,6 +36,7 @@ final class Quiz extends Model
     ];
 
     /**
+     * @param  list<string>  $with
      * @return Collection<Quiz, $this>
      */
     public function getWorking(array $with = [], bool $has_questions = false): Collection

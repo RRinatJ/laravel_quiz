@@ -20,7 +20,7 @@ final readonly class MovieService implements ApiSearch
                 'query' => $query,
                 'include_adult' => false,
                 'page' => 1,
-            ])->get(config('services.tmdb.urls.movie_search'));
+            ])->get(config()->string('services.tmdb.urls.movie_search'));
         throw_if($response->failed(), new Exception('Tmdb return error HTTP-status: '.$response->status()));
 
         return $response->json();
@@ -31,7 +31,7 @@ final readonly class MovieService implements ApiSearch
         $response = $this->client
             ->withUrlParameters([
                 'movie_id' => $movie_id,
-            ])->get(config('services.tmdb.urls.movie_images_by_id'));
+            ])->get(config()->string('services.tmdb.urls.movie_images_by_id'));
         throw_if($response->failed(), new Exception('Tmdb return error HTTP-status: '.$response->status()));
 
         return $response->json();

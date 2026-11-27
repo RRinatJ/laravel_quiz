@@ -20,7 +20,7 @@ final readonly class TvService implements ApiSearch
                 'query' => $query,
                 'include_adult' => false,
                 'page' => 1,
-            ])->get(config('services.tmdb.urls.tv_search'));
+            ])->get(config()->string('services.tmdb.urls.tv_search'));
         throw_if($response->failed(), new Exception('Tmdb return error HTTP-status: '.$response->status()));
 
         return $response->json();
@@ -31,7 +31,7 @@ final readonly class TvService implements ApiSearch
         $response = $this->client
             ->withUrlParameters([
                 'series_id' => $series_id,
-            ])->get(config('services.tmdb.urls.tv_images_by_id'));
+            ])->get(config()->string('services.tmdb.urls.tv_images_by_id'));
         throw_if($response->failed(), new Exception('Tmdb return error HTTP-status: '.$response->status()));
 
         return $response->json();

@@ -183,16 +183,17 @@ const addToFormAnswers = (answer: Answer) => {
     answers.value.push(answer);
 };
 
-const childFormAnswers = ref(null);
+const childFormAnswers = ref<InstanceType<typeof FormAnswers> | null>(null);
 
 const useGenerateQuestion = (questionText: aiQuestionText) => {
     form.question = questionText.text;
     form.is_ai = true;
-    if (childFormAnswers.value) {
+    const child = childFormAnswers.value;
+    if (child) {
         answers.value = [];
         questionText.answers.forEach((answer) => {
             answers.value.push({
-                id: childFormAnswers.value.generateRandomString(10),
+                id: child.generateRandomString(10),
                 text: answer.answer,
                 is_correct: answer.is_correct,
                 image: '',

@@ -20,7 +20,7 @@ final readonly class PersonService implements ApiSearch
                 'query' => $query,
                 'include_adult' => false,
                 'page' => 1,
-            ])->get(config('services.tmdb.urls.person_search'));
+            ])->get(config()->string('services.tmdb.urls.person_search'));
         throw_if($response->failed(), new Exception('Tmdb return error HTTP-status: '.$response->status()));
 
         return $response->json();
@@ -31,7 +31,7 @@ final readonly class PersonService implements ApiSearch
         $response = $this->client
             ->withUrlParameters([
                 'person_id' => $person_id,
-            ])->get(config('services.tmdb.urls.person_images_by_id'));
+            ])->get(config()->string('services.tmdb.urls.person_images_by_id'));
         throw_if($response->failed(), new Exception('Tmdb return error HTTP-status: '.$response->status()));
 
         return $response->json();

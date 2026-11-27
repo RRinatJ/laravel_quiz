@@ -6,10 +6,10 @@ import SimplePagination from './SimplePagination.vue';
 interface Props {
     data: PaginateData;
 }
-const props = defineProps<Props>();
+defineProps<Props>();
 
 const hasMeta = (data: PaginateData): data is PaginatedResourceResponse => {
-    return 'meta' in props.data;
+    return 'meta' in data;
 };
 </script>
 
