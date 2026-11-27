@@ -19,7 +19,7 @@
 | --- | --- |
 | PHP | 8.2+ (CI uses 8.4); `pdo_sqlite` for the default database |
 | Composer | 2.x |
-| Node.js | 20.19.0 (pinned in `.nvmrc`; Vite 7 requires 20.19+ or 22.12+) |
+| Node.js | 22.23.5 (pinned in `.nvmrc`; Vite 8 requires 20.19+ or 22.12+, and Inertia SSR requires 22+) |
 | External accounts (optional) | Google Gemini, TMDB, Telegram Bot |
 
 ## Installation
