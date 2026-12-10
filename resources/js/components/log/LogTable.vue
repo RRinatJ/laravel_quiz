@@ -15,9 +15,7 @@ defineProps<{
 </script>
 
 <template>
-    <div
-        class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm"
-    >
+    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
         <div class="flex items-center gap-4">
             <h2 class="px-4 pt-3 pb-3 text-2xl font-semibold">Log History</h2>
             <div class="px-4 pt-3 pb-3">
@@ -30,7 +28,7 @@ defineProps<{
             </div>
         </div>
         <table v-if="show" class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
+            <thead>
                 <tr>
                     <th class="px-6 py-3 text-left tracking-wider">User</th>
                     <th class="px-6 py-3 text-left tracking-wider">
@@ -42,7 +40,7 @@ defineProps<{
                     </th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200 bg-white">
+            <tbody class="divide-y divide-gray-200">
                 <tr v-if="items.length === 0">
                     <td
                         colspan="5"
@@ -54,7 +52,7 @@ defineProps<{
                 <tr
                     v-for="item in items"
                     :key="item.id"
-                    class="transition-colors hover:bg-gray-50"
+                    class="transition-colors"
                 >
                     <td
                         class="px-6 py-4 text-sm whitespace-nowrap text-gray-700"
@@ -65,9 +63,7 @@ defineProps<{
                             {{ item.user.name }}
                         </span>
                     </td>
-                    <td
-                        class="px-6 py-4 text-sm whitespace-nowrap text-gray-700 capitalize"
-                    >
+                    <td class="px-6 py-4 text-sm whitespace-nowrap capitalize">
                         {{ item.description }}
                     </td>
                     <td class="px-6 py-4 text-sm">
@@ -103,9 +99,7 @@ defineProps<{
                             >No tracked changes</span
                         >
                     </td>
-                    <td
-                        class="px-6 py-4 text-sm whitespace-nowrap text-gray-500"
-                    >
+                    <td class="px-6 py-4 text-sm whitespace-nowrap">
                         {{ item.created_at }}
                     </td>
                 </tr>
