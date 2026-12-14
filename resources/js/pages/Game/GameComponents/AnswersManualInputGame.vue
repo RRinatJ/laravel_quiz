@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { AnswerInGame } from '@/types';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 const emit = defineEmits(['sendAnswerManualInput']);
 
 interface Props {
     answers: AnswerInGame[];
     showCorrectAnswerMode: boolean;
+    correct_answer_id: number | null;
 }
 
-defineProps<Props>();
+const props = defineProps<Props>();
 const answerText = ref('');
 const showError = ref(false);
 
@@ -19,6 +20,12 @@ const sendAnswerManualInput = () => {
     }
     emit('sendAnswerManualInput', answerText.value);
 };
+
+const correctAnswerText = computed(() => {
+    return Object.values(props.answers).find(
+        (answer) => answer.id === props.correct_answer_id,
+    );
+});
 </script>
 
 <template>
@@ -46,12 +53,8 @@ const sendAnswerManualInput = () => {
         </div>
 
         <div v-else class="max w-full">
-            <div
-                v-for="answer in answers"
-                :key="answer.id"
-                class="option correct mb-2"
-            >
-                {{ answer.text }}
+            <div v-if="correctAnswerText" class="option correct mb-2">
+                {{ correctAnswerText.text }}
             </div>
         </div>
     </div>

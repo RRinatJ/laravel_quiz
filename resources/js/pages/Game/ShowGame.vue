@@ -216,6 +216,7 @@ if (
                             class="mt-4"
                             :answers="answers"
                             :showCorrectAnswerMode="showCorrectAnswerMode"
+                            :correct_answer_id="correct_answer_id"
                             @sendAnswerManualInput="sendAnswerManualInput"
                         />
                         <HintsGame
