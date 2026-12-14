@@ -125,4 +125,5 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'manual_input_prc' => (int) env('ANSWER_MANUAL_INPUT_CORRECT_PRC'),
 ];

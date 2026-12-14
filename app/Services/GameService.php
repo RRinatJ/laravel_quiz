@@ -224,13 +224,17 @@ final readonly class GameService
 
     public function checkAnswerManualInput(Question $question, string $answer_manual_input): bool
     {
-        foreach ($question->answers as $answer) {
-            if ($this->toCheckManualAnswer($answer->text) === $this->toCheckManualAnswer($answer_manual_input)) {
-                return true;
-            }
-        }
+        $answer = $question->answers->where('is_correct', true)->first();
+        $answer = $this->toCheckManualAnswer($answer->text);
+        $answer_manual_input = $this->toCheckManualAnswer($answer_manual_input);
 
-        return false;
+        similar_text(
+            $answer_manual_input,
+            $answer,
+            $perc
+        );
+
+        return $perc >= config('app.manual_input_prc');
     }
 
     public function getAnswerId(int $given_answer): ?int
@@ -289,7 +293,7 @@ final readonly class GameService
             return '';
         }
 
-        $value = preg_replace('/\s+/', '', $value);
+        $value = mb_strtolower(preg_replace('/\s+/u', ' ', mb_trim($value)));
 
         return is_null($value) ? '' : mb_strtolower($value);
     }
