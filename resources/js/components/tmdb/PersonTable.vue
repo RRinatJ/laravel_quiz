@@ -97,6 +97,7 @@ const emitEvent = (person_id: number) => {
                             <td class="flex items-center gap-0.5 p-5">
                                 <Button
                                     label="Get Images"
+                                    variant="secondary"
                                     @click="emitEvent(person.id)"
                                     >Get Images</Button
                                 >

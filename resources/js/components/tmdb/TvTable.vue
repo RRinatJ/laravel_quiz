@@ -90,7 +90,9 @@ const emitEvent = (tv_id: number) => {
                                 {{ tv.first_air_date }}
                             </td>
                             <td class="flex items-center gap-0.5 p-5">
-                                <Button @click="emitEvent(tv.id)"
+                                <Button
+                                    @click="emitEvent(tv.id)"
+                                    variant="secondary"
                                     >Get Images</Button
                                 >
                             </td>

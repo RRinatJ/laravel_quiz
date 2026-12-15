@@ -234,8 +234,8 @@ const setImageFromTmdb = (file_path: string, size: string) => {
                             />
                         </div>
                         <div class="p-3">
-                            <div class="flex gap-2">
-                                <button
+                            <div class="flex w-full gap-2">
+                                <Button
                                     v-for="tmdb_img_size in tmdbBackdropSizes"
                                     :key="tmdb_img_size"
                                     @click="
@@ -244,10 +244,10 @@ const setImageFromTmdb = (file_path: string, size: string) => {
                                             tmdb_img_size,
                                         )
                                     "
-                                    class="h-8 flex-1 rounded-lg bg-primary text-xs font-bold text-white transition-colors hover:bg-primary/90"
+                                    class="h-8 min-w-0 flex-1 truncate rounded-lg bg-primary text-xs font-bold hover:bg-primary/90"
                                 >
                                     {{ tmdb_img_size }}
-                                </button>
+                                </Button>
                             </div>
                         </div>
                     </div>

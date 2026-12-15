@@ -91,7 +91,9 @@ const emitEvent = (movie_id: number) => {
                                 {{ movie.release_date }}
                             </td>
                             <td class="flex items-center gap-0.5 p-5">
-                                <Button @click="emitEvent(movie.id)"
+                                <Button
+                                    @click="emitEvent(movie.id)"
+                                    variant="secondary"
                                     >Get Images</Button
                                 >
                             </td>
