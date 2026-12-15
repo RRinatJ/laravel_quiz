@@ -27,50 +27,42 @@ const emitEvent = (person_id: number) => {
 <template>
     <div class="overflow-x-auto">
         <div class="inline-block min-w-full align-middle">
-            <div class="rounded-lg border border-gray-300">
-                <table class="min-w-full table-auto divide-y divide-gray-300">
+            <div class="rounded-lg border">
+                <table class="min-w-full table-auto divide-y">
                     <thead>
-                        <tr class="bg-gray-50">
+                        <tr>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Name
                             </th>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Known for
                             </th>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Image
                             </th>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Actions
                             </th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-300">
-                        <tr
-                            v-for="person in results"
-                            :key="person.id"
-                            class="bg-white transition-all duration-500 hover:bg-gray-50"
-                        >
-                            <td
-                                class="p-5 text-sm leading-6 font-medium text-gray-900"
-                            >
+                        <tr v-for="person in results" :key="person.id">
+                            <td class="p-5 text-sm leading-6 font-medium">
                                 {{ person.name }} ({{ person.original_name }})
                             </td>
-                            <td
-                                class="p-5 text-sm leading-6 font-medium text-gray-900"
-                            >
+                            <td class="p-5 text-sm leading-6 font-medium">
                                 <ul>
                                     <li
                                         v-for="movie in person.known_for"

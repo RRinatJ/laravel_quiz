@@ -23,56 +23,48 @@ const emitEvent = (tv_id: number) => {
 <template>
     <div class="overflow-x-auto">
         <div class="inline-block min-w-full align-middle">
-            <div class="rounded-lg border border-gray-300">
-                <table class="min-w-full table-auto divide-y divide-gray-300">
+            <div class="rounded-lg border">
+                <table class="min-w-full table-auto divide-y">
                     <thead>
-                        <tr class="bg-gray-50">
+                        <tr>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Original name
                             </th>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Overview
                             </th>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Poster
                             </th>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Release date
                             </th>
                             <th
                                 scope="col"
-                                class="p-5 text-left text-sm leading-6 font-semibold text-gray-900 capitalize"
+                                class="p-5 text-left text-sm leading-6 font-semibold capitalize"
                             >
                                 Actions
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-300">
-                        <tr
-                            v-for="tv in results"
-                            :key="tv.id"
-                            class="bg-white transition-all duration-500 hover:bg-gray-50"
-                        >
-                            <td
-                                class="p-5 text-sm leading-6 font-medium text-gray-900"
-                            >
+                    <tbody class="divide-y">
+                        <tr v-for="tv in results" :key="tv.id">
+                            <td class="p-5 text-sm leading-6 font-medium">
                                 {{ tv.original_name }} ({{ tv.name }})
                             </td>
-                            <td
-                                class="p-5 text-sm leading-6 font-medium text-gray-900"
-                            >
+                            <td class="p-5 text-sm leading-6 font-medium">
                                 {{ tv.overview }}
                             </td>
                             <td class="px-5 py-3">
@@ -84,9 +76,7 @@ const emitEvent = (tv_id: number) => {
                                     />
                                 </div>
                             </td>
-                            <td
-                                class="p-5 text-sm leading-6 font-medium text-gray-900"
-                            >
+                            <td class="p-5 text-sm leading-6 font-medium">
                                 {{ tv.first_air_date }}
                             </td>
                             <td class="flex items-center gap-0.5 p-5">
