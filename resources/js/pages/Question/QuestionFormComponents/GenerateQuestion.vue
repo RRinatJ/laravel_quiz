@@ -71,24 +71,14 @@ const useQuestion = () => {
         </CardHeader>
         <CardContent>
             <form class="w-full" @submit.prevent>
-                <div class="grid w-full items-center gap-4">
-                    <div class="-mx-3 mb-2 flex flex-wrap">
+                <div class="grid w-full items-center gap-1">
+                    <div class="-mx-3 flex flex-wrap">
                         <div class="mb-6 w-full px-3 md:mb-0 md:w-1/3">
                             <Label for="theme">Theme</Label>
                             <Input
                                 id="theme"
                                 placeholder="Theme of question"
                                 v-model="theme"
-                            />
-                            <InputError
-                                class="mt-2"
-                                v-if="'theme' in questionError"
-                                :message="questionError.theme[0]"
-                            />
-                            <InputError
-                                class="mt-2"
-                                v-if="'error' in questionError"
-                                :message="questionError.error[0]"
                             />
                         </div>
                         <div class="mb-6 w-full px-3 md:mb-0 md:w-1/3">
@@ -116,6 +106,14 @@ const useQuestion = () => {
                             >
                         </div>
                     </div>
+                    <InputError
+                        v-if="'theme' in questionError"
+                        :message="questionError.theme[0]"
+                    />
+                    <InputError
+                        v-if="'error' in questionError"
+                        :message="questionError.error[0]"
+                    />
                 </div>
             </form>
             <div v-if="questionText !== null" class="mt-4">
