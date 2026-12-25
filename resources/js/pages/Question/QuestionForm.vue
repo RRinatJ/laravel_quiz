@@ -26,11 +26,13 @@ import {
     type Answer,
     type BreadcrumbItem,
     type Log,
+    type PostAnswerInfo,
     type Question,
 } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { CircleX, InfoIcon } from '@lucide/vue';
 import { computed, ref } from 'vue';
+import FormPostAnswerInfo from './QuestionFormComponents/FormPostAnswerInfo.vue';
 import GenerateQuestion from './QuestionFormComponents/GenerateQuestion.vue';
 
 interface Props {
@@ -54,6 +56,8 @@ type questionForm = {
     tmdb_image: string;
     image: string;
     audio: string;
+    post_answer_info: PostAnswerInfo;
+    post_answer_image: File | null;
     quizzes: Quiz[];
     answer_images: File[];
     answers: Answer[];
@@ -69,6 +73,8 @@ const form = useForm<questionForm>({
     tmdb_image: '',
     image: question?.image || '',
     audio: question?.audio || '',
+    post_answer_info: question?.post_answer_info ?? { text: '', image: '' },
+    post_answer_image: null,
     quizzes: question?.quizzes || [],
     answer_images: [],
     answers: question?.answers || [],
@@ -146,6 +152,15 @@ const setUploadedAudio = (e: Event) => {
     if (file) {
         form.uploaded_audio = file;
     }
+};
+const setPostAnswerInfo = (value: PostAnswerInfo) => {
+    form.post_answer_info = value;
+    if (!value.image) {
+        form.post_answer_image = null;
+    }
+};
+const setPostAnswerImage = (file: File) => {
+    form.post_answer_image = file;
 };
 const setUploadedAnswerImage = (data: {
     file?: File;
@@ -334,6 +349,14 @@ const filterQuizzes = (searchedQuiz: Quiz) => {
                                 :message="form.errors.audio"
                             />
                         </div>
+                    </div>
+                    <div class="mb-4 rounded-xl border p-6">
+                        <FormPostAnswerInfo
+                            :model-value="form.post_answer_info"
+                            :errors="form.errors"
+                            @update:model-value="setPostAnswerInfo"
+                            @set-image="setPostAnswerImage"
+                        />
                     </div>
                     <div class="mb-4 space-y-2 md:w-sm">
                         <QuizzesSearch

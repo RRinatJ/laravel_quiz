@@ -9,6 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * @property bool $is_manual
+ * @property array{text?: string|null, image?: string|null}|null $post_answer_info
  */
 final class QuestionResource extends JsonResource
 {
@@ -24,6 +25,7 @@ final class QuestionResource extends JsonResource
             'question' => $this->question,
             'image' => $this->image,
             'audio' => $this->audio,
+            'post_answer_info' => $this->post_answer_info,
             'quizzes' => $this->quizzes,
             'answers' => $this->answers->map(fn ($answer): array => [
                 'id' => $answer->id,

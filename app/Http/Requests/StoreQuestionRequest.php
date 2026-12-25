@@ -38,6 +38,10 @@ final class StoreQuestionRequest extends FormRequest
             'uploaded_audio' => 'required_without_all:question,image,audio,uploaded_image,tmdb_image|nullable|mimes:mp3,wav,m4a|max:2048',
             'tmdb_image' => 'nullable|string',
             'image' => 'required_without_all:question,uploaded_image,audio,uploaded_audio,tmdb_image|nullable|string',
+            'post_answer_info' => 'nullable|array',
+            'post_answer_info.text' => 'nullable|string|max:1000',
+            'post_answer_info.image' => 'nullable|string',
+            'post_answer_image' => 'nullable|mimes:jpg,jpeg,png|max:2048',
             'is_ai' => 'required|boolean',
             'is_manual' => 'required|boolean',
         ];
@@ -51,6 +55,12 @@ final class StoreQuestionRequest extends FormRequest
         if ($this->has('answers') && is_string($this->input('answers'))) {
             $this->merge([
                 'answers' => json_decode($this->input('answers'), true),
+            ]);
+        }
+        if ($this->has('post_answer_info') && is_string($this->input('post_answer_info'))) {
+            $decoded = json_decode($this->input('post_answer_info'), true);
+            $this->merge([
+                'post_answer_info' => is_array($decoded) ? $decoded : null,
             ]);
         }
     }

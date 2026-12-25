@@ -124,6 +124,7 @@ final class LogTest extends TestCase
             'question' => 'Sample Question',
             'image' => null,
             'audio' => null,
+            'post_answer_info' => null,
             'is_ai' => false,
             'is_manual' => false,
         ];

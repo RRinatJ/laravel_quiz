@@ -126,4 +126,6 @@ return [
     ],
 
     'manual_input_prc' => (int) env('ANSWER_MANUAL_INPUT_CORRECT_PRC'),
+
+    'show_post_answer_info_timer' => (int) env('SHOW_POST_ANSWER_INFO_TIMER'),
 ];

@@ -9,6 +9,8 @@ use App\Models\Answer;
 use App\Models\Question;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -80,17 +82,68 @@ final class QuestionControllerTest extends TestCase
         $this->assertDatabaseHas('questions', ['question' => 'Sample Question']);
     }
 
+    public function test_question_store_with_post_answer_info(): void
+    {
+        Storage::fake('public');
+        /** @var User $user */
+        $user = User::factory()->create(['role' => UserRole::ADMIN]);
+
+        $response = $this->actingAs($user)->post(route('question.store'), [
+            'question' => 'Question with post answer info',
+            'answers' => [
+                ['id' => '111', 'text' => 'Answer 1', 'is_correct' => true],
+                ['id' => '222', 'text' => 'Answer 2', 'is_correct' => false],
+            ],
+            'post_answer_info' => [
+                'text' => '  Read more about this topic.  ',
+                'image' => '',
+            ],
+            'post_answer_image' => UploadedFile::fake()->image('post-answer.png'),
+            'is_ai' => false,
+            'is_manual' => false,
+        ]);
+
+        $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
+        $question = Question::query()->where('question', 'Question with post answer info')->firstOrFail();
+        $this->assertSame('Read more about this topic.', $question->post_answer_info['text']);
+        $this->assertNotEmpty($question->post_answer_info['image']);
+        Storage::disk('public')->assertExists($question->post_answer_info['image']);
+    }
+
+    public function test_question_store_post_answer_info_validation_error(): void
+    {
+        /** @var User $user */
+        $user = User::factory()->create(['role' => UserRole::ADMIN]);
+
+        $response = $this->actingAs($user)->post(route('question.store'), [
+            'question' => 'Sample Question',
+            'answers' => [
+                ['id' => '111', 'text' => 'Answer 1', 'is_correct' => true],
+                ['id' => '222', 'text' => 'Answer 2', 'is_correct' => false],
+            ],
+            'post_answer_info' => ['text' => str_repeat('a', 1001), 'image' => ''],
+            'is_ai' => false,
+            'is_manual' => false,
+        ]);
+
+        $response->assertStatus(302);
+        $response->assertSessionHasErrors(['post_answer_info.text']);
+    }
+
     public function test_question_edit(): void
     {
         /** @var User $user */
         $user = User::factory()->create(['role' => UserRole::ADMIN]);
-        $question = Question::factory()->has(Answer::factory()->count(4))->create();
+        $question = Question::factory()->has(Answer::factory()->count(4))->create([
+            'post_answer_info' => ['text' => 'Extra detail', 'image' => null],
+        ]);
         $response = $this->actingAs($user)->get(route('question.edit', $question->id));
 
         $response->assertStatus(200);
         $response->assertInertia(fn (Assert $page): Assert => $page
             ->component('Question/QuestionForm')
-            ->has('question')
+            ->where('question.data.post_answer_info.text', 'Extra detail')
             ->has('message'));
     }
 
@@ -128,6 +181,28 @@ final class QuestionControllerTest extends TestCase
         $response->assertRedirect(route('question.edit', $question->id));
         $this->assertDatabaseHas('questions', ['id' => $question->id, 'question' => 'Updated Question']);
         $this->assertDatabaseHas('answers', ['question_id' => $question->id, 'text' => $question->answers->first()->text]);
+    }
+
+    public function test_question_update_post_answer_info(): void
+    {
+        /** @var User $user */
+        $user = User::factory()->create(['role' => UserRole::ADMIN]);
+        $question = Question::factory()->has(Answer::factory()->count(4))->create([
+            'post_answer_info' => ['text' => 'Old detail', 'image' => null],
+        ]);
+
+        $response = $this->actingAs($user)->post(route('question.update', $question->id), [
+            'question' => 'Updated Question',
+            'answers' => $question->answers->toArray(),
+            'post_answer_info' => ['text' => 'New detail', 'image' => 'images/existing.png'],
+            'is_ai' => false,
+            'is_manual' => false,
+        ]);
+
+        $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
+        $question->refresh();
+        $this->assertSame(['text' => 'New detail', 'image' => 'images/existing.png'], $question->post_answer_info);
     }
 
     public function test_question_destroy(): void

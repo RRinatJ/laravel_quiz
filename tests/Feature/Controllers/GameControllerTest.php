@@ -67,6 +67,8 @@ final class GameControllerTest extends TestCase
             'quiz_id' => $quiz->id,
         ]));
         $game = Game::query()->where('quiz_id', $quiz->id)->first();
+        $question = Question::query()->findOrFail($game->question_row[0]);
+        $question->update(['post_answer_info' => ['text' => 'After the answer', 'image' => null]]);
 
         $response = $this->get(route('game.show', [
             'game_id' => $game->id,
@@ -76,6 +78,7 @@ final class GameControllerTest extends TestCase
             ->component('Game/ShowGame')
             ->where('game.id', $game->id)
             ->where('game.quiz.id', $quiz->id)
+            ->where('game.question.post_answer_info.text', 'After the answer')
             ->where('firstQuestion', true)
             ->has('answers', 2)
             ->has('message')

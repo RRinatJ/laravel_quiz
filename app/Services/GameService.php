@@ -90,7 +90,7 @@ final readonly class GameService
             $is_correct = $this->checkAnswerManualInput($dto->game->question, $dto->answerManualInput);
         }
 
-        $times_out = $this->checkTimesOut($dto->game);
+        $times_out = $this->checkTimesOut($dto->game, $dto->showPostAnswerInfo);
 
         if (
             $dto->game->quiz->show_correct_answer === true &&
@@ -208,9 +208,13 @@ final readonly class GameService
         return $result;
     }
 
-    public function checkTimesOut(Game $game): bool
+    public function checkTimesOut(Game $game, bool $showPostAnswerInfo = false): bool
     {
         $questionDurationTime = $game->updated_at->diffInSeconds(now());
+
+        if ($showPostAnswerInfo) {
+            $questionDurationTime -= config('app.show_post_answer_info_timer');
+        }
 
         return $questionDurationTime > $game->quiz->timer_count;
     }

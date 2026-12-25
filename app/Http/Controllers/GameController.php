@@ -80,6 +80,7 @@ final class GameController extends Controller
         $next = $request->boolean('next');
         $chosen_answer_id = $request->integer('answer_id');
         $answer_manual_input = $request->string('answer_manual_input')->toString();
+        $showPostAnswerInfo = $request->boolean('showPostAnswerInfo');
 
         $game = Game::with('quiz', 'question.answers', 'latestStep')->find($game_id);
         abort_if(is_null($game), 400, 'Game not found');
@@ -103,7 +104,8 @@ final class GameController extends Controller
             $can_skip,
             $next,
             false,
-            $answer_manual_input
+            $answer_manual_input,
+            $showPostAnswerInfo,
         );
 
         $result = $service->processAnswer($dto);

@@ -15,6 +15,7 @@ final readonly class GameProcessAnswerDTO
         public bool $canSkip,
         public bool $next = false,
         public bool $isTelegram = false,
-        public string $answerManualInput = ''
+        public string $answerManualInput = '',
+        public bool $showPostAnswerInfo = false
     ) {}
 }

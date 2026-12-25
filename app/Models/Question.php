@@ -12,6 +12,10 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
+/**
+ * @property bool $is_manual
+ * @property array{text?: string|null, image?: string|null}|null $post_answer_info
+ */
 final class Question extends Model
 {
     /** @use HasFactory<\Database\Factories\QuestionFactory> */
@@ -26,6 +30,7 @@ final class Question extends Model
         'question',
         'image',
         'audio',
+        'post_answer_info',
         'is_ai',
         'is_manual',
     ];
@@ -67,6 +72,7 @@ final class Question extends Model
     protected function casts(): array
     {
         return [
+            'post_answer_info' => 'array',
             'is_ai' => 'boolean',
             'is_manual' => 'boolean',
         ];

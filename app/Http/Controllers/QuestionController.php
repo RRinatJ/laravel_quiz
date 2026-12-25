@@ -141,6 +141,9 @@ final class QuestionController extends Controller
                 if ($question->image) {
                     Storage::disk('public')->delete($question->image);
                 }
+                if ($question->post_answer_info['image'] ?? null) {
+                    Storage::disk('public')->delete($question->post_answer_info['image']);
+                }
                 foreach ($question->answers as $answer) {
                     if ($answer->image) {
                         Storage::disk('public')->delete($answer->image);

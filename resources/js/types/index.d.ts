@@ -116,11 +116,17 @@ export interface Answer {
     tmdb_image?: string;
 }
 
+export interface PostAnswerInfo {
+    text: string | null;
+    image: string | null;
+}
+
 export interface Question {
     id: number;
     question: string | null;
     image: string | null;
     audio: string | null;
+    post_answer_info: PostAnswerInfo | null;
     quizzes_ids?: number[];
     quizzes?: Quiz[];
     answers?: Answer[];

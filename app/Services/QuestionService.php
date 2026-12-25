@@ -27,6 +27,14 @@ final class QuestionService
         $quizzes_ids = $data['quizzes'] ?? [];
         $answers = $this->decodeAnswers($data['answers'] ?? []);
         $questionValidated = $this->sanitizeRequest($data);
+        if (array_key_exists('post_answer_info', $data)) {
+            $postAnswerInfo = $this->preparePostAnswerInfo($data);
+            if ($postAnswerInfo === null) {
+                unset($questionValidated['post_answer_info']);
+            } else {
+                $questionValidated['post_answer_info'] = $postAnswerInfo;
+            }
+        }
 
         $createQuestion = Question::query()->create($questionValidated);
         $quiz_changes = $createQuestion->quizzes()->sync($quizzes_ids);
@@ -68,6 +76,14 @@ final class QuestionService
         $answers = $this->decodeAnswers($data['answers'] ?? []);
 
         $questionValidated = $this->sanitizeRequest($data);
+        $oldPostAnswerImage = $question->post_answer_info['image'] ?? null;
+        if (array_key_exists('post_answer_info', $data)) {
+            $postAnswerInfo = $this->preparePostAnswerInfo($data);
+            $questionValidated['post_answer_info'] = $postAnswerInfo;
+            if ($oldPostAnswerImage !== null && ($postAnswerInfo['image'] ?? null) !== $oldPostAnswerImage) {
+                Storage::disk('public')->delete($oldPostAnswerImage);
+            }
+        }
         $updateQuestion = $question->update($questionValidated);
         if ($question->wasChanged('image')) {
             $question->tmdb_image()->delete();
@@ -338,6 +354,35 @@ final class QuestionService
         }
 
         return $normalized;
+    }
+
+    /**
+     * @param  array<mixed>  $data
+     * @return array{text: string|null, image: string|null}|null
+     */
+    private function preparePostAnswerInfo(array $data): ?array
+    {
+        $info = $data['post_answer_info'] ?? null;
+        $text = is_array($info) && isset($info['text']) && is_string($info['text'])
+            ? mb_trim($info['text'])
+            : '';
+        $image = is_array($info) && isset($info['image']) && is_string($info['image'])
+            ? $info['image']
+            : '';
+
+        $uploadedImage = $data['post_answer_image'] ?? null;
+        if ($uploadedImage instanceof UploadedFile) {
+            $image = $this->uploadFile($uploadedImage);
+        }
+
+        if ($text === '' && $image === '') {
+            return null;
+        }
+
+        return [
+            'text' => $text !== '' ? $text : null,
+            'image' => $image !== '' ? $image : null,
+        ];
     }
 
     private function sanitizeRequest(array $data): array

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CountdownTimer from '@/components/CountdownTimer.vue';
 import PublicAppTemplate from '@/components/PublicAppTemplate.vue';
 import { edit, set_update } from '@/routes/game';
 import { AnswerInGame, Game } from '@/types';
@@ -39,6 +40,7 @@ interface Props {
 const props = defineProps<Props>();
 
 const timer = ref(0);
+const postAnswerInfoTimer = ref(0);
 
 const page = usePage();
 const user = page.props.auth.user;
@@ -48,6 +50,13 @@ const isMessageMode = computed(() => props.message.length !== 0);
 const isAudioMode = computed(() => !!props.game.question?.audio);
 const showCorrectAnswerMode = computed(() => props.show_correct_answer);
 const isStarted = ref(true);
+const postAnswerInfo = computed(
+    () =>
+        props.game.question?.post_answer_info?.text ||
+        props.game.question?.post_answer_info?.image,
+);
+const showPostAnswerInfo = ref(false);
+const postAnswerInfoCountDown = ref(5);
 
 if (props.firstQuestion === true && isAudioMode.value) {
     isStarted.value = false;
@@ -56,6 +65,9 @@ if (props.firstQuestion === true && isAudioMode.value) {
 onBeforeUnmount(() => {
     if (timer.value !== null) {
         clearTimeout(timer.value);
+    }
+    if (postAnswerInfoTimer.value !== null) {
+        clearTimeout(postAnswerInfoTimer.value);
     }
 });
 
@@ -66,6 +78,7 @@ type typeForm = {
     can_skip: boolean;
     next: boolean;
     answer_manual_input: string;
+    showPostAnswerInfo: boolean;
 };
 
 const form = useForm<typeForm>({
@@ -75,6 +88,7 @@ const form = useForm<typeForm>({
     can_skip: false,
     next: false,
     answer_manual_input: '',
+    showPostAnswerInfo: false,
 });
 
 const completionPrcnt = computed(() => {
@@ -111,7 +125,28 @@ const hintsUsed = computed(() => {
 
 const setAnswerId = (choserAnswerId: number) => {
     form.answer_id = choserAnswerId;
-    sendRequest();
+    if (postAnswerInfo.value) {
+        showPostAnswerInfo.value = true;
+        clearTimeout(timer.value);
+        form.showPostAnswerInfo = true;
+        postInfoCountDownTimer();
+    } else {
+        sendRequest();
+    }
+};
+
+const postInfoCountDownTimer = () => {
+    if (
+        postAnswerInfoCountDown.value !== undefined &&
+        postAnswerInfoCountDown.value > 0
+    ) {
+        postAnswerInfoTimer.value = setTimeout(() => {
+            postAnswerInfoCountDown.value -= 1;
+            postInfoCountDownTimer();
+        }, 1000);
+    } else {
+        sendRequest();
+    }
 };
 
 const Next = () => {
@@ -193,39 +228,63 @@ if (
                         v-if="isErrorMode === false && isMessageMode === false"
                         class="question"
                     >
-                        <QuestionGame
-                            v-if="game.question"
-                            :question="game.question"
-                            :isAudioMode="isAudioMode"
-                            :autoPlayAudio="
-                                isErrorMode === false && isMessageMode === false
-                            "
-                            :isStarted="isStarted"
-                            @startAudio="startAudio"
-                        />
-                        <AnswersGame
-                            v-if="game.question?.is_manual === false"
-                            :answers="answers"
-                            :correct_answer_id="correct_answer_id"
-                            :showCorrectAnswerMode="showCorrectAnswerMode"
-                            :chosen_answer_id="chosen_answer_id"
-                            @setAnswerId="setAnswerId"
-                        />
-                        <AnswersManualInputGame
-                            v-else
-                            class="mt-4"
-                            :answers="answers"
-                            :showCorrectAnswerMode="showCorrectAnswerMode"
-                            :correct_answer_id="correct_answer_id"
-                            @sendAnswerManualInput="sendAnswerManualInput"
-                        />
-                        <HintsGame
-                            v-if="showCorrectAnswerMode === false"
-                            :fifty_fifty_hint="game.fifty_fifty_hint"
-                            :can_skip="game.can_skip"
-                            @fiftyFiftyHint="fiftyFiftyHint()"
-                            @skipQuestion="skipQuestion()"
-                        />
+                        <div v-if="!showPostAnswerInfo">
+                            <QuestionGame
+                                v-if="game.question"
+                                :question="game.question"
+                                :isAudioMode="isAudioMode"
+                                :autoPlayAudio="
+                                    isErrorMode === false &&
+                                    isMessageMode === false
+                                "
+                                :isStarted="isStarted"
+                                @startAudio="startAudio"
+                            />
+                            <AnswersGame
+                                v-if="game.question?.is_manual === false"
+                                :answers="answers"
+                                :correct_answer_id="correct_answer_id"
+                                :showCorrectAnswerMode="showCorrectAnswerMode"
+                                :chosen_answer_id="chosen_answer_id"
+                                @setAnswerId="setAnswerId"
+                            />
+                            <AnswersManualInputGame
+                                v-else
+                                class="mt-4"
+                                :answers="answers"
+                                :showCorrectAnswerMode="showCorrectAnswerMode"
+                                :correct_answer_id="correct_answer_id"
+                                @sendAnswerManualInput="sendAnswerManualInput"
+                            />
+                            <HintsGame
+                                v-if="showCorrectAnswerMode === false"
+                                :fifty_fifty_hint="game.fifty_fifty_hint"
+                                :can_skip="game.can_skip"
+                                @fiftyFiftyHint="fiftyFiftyHint()"
+                                @skipQuestion="skipQuestion()"
+                            />
+                        </div>
+                        <div
+                            v-if="showPostAnswerInfo"
+                            class="mt-6 rounded-lg border border-[#dbe0e6] p-4 shadow-sm"
+                        >
+                            <p
+                                v-if="game.question?.post_answer_info?.text"
+                                class="whitespace-pre-line"
+                            >
+                                {{ game.question.post_answer_info.text }}
+                            </p>
+                            <img
+                                v-if="game.question?.post_answer_info?.image"
+                                class="mt-2 max-w-full"
+                                :src="
+                                    '/storage/' +
+                                    game.question.post_answer_info.image
+                                "
+                                alt="Post answer info"
+                            />
+                            <CountdownTimer class="mt-4" :seconds="5" />
+                        </div>
                         <div class="mt-6 flex justify-center gap-4">
                             <button
                                 v-if="showCorrectAnswerMode"
